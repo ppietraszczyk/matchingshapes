@@ -1,3 +1,9 @@
+# [0.261201-0]
+* Poprawienie umiejscowienia figury na świecie
+
+# [0.261129-0]
+* Zdecydowanie lepiej parkuje od dołu
+
 # [0.261120-1]
 * Ograniczenia na skrajnych
 * FIXME - Jednak czasami ograniczenie źle zazębia względem elementów z 'all'

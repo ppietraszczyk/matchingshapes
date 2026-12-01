@@ -5,7 +5,7 @@
 # 30-10-2026
 
 import os
-os.environ["PYSDL2_DLL_PATH"] = r"."
+os.environ["PYSDL2_DLL_PATH"] = r"lib"
 import sys
 from sdl2 import *
 from sdl2.sdlimage import *
@@ -297,7 +297,7 @@ def check_adjacency(block1, block2):
 						elif vx == x2 and vy == y2:
 							print(f"2-vx: {vx}  2-vy: {vy}")
 							print(f"2-x2: {x2}  2-y2: {y2}")
-							return False
+							continue
 	return False
 
 def is_block_adjacent_to_others(block, other_blocks):
@@ -310,7 +310,7 @@ def is_block_adjacent_to_others(block, other_blocks):
 def main():
 	# Inicjalizacja SDL
 	if SDL_Init(SDL_INIT_VIDEO) < 0:
-		print("Nie można zainicjalizować SDL:", SDL_GetError())
+		print("1Nie można zainicjalizować SDL:", SDL_GetError())
 		return -1
 
 	# Tworzenie okna
@@ -320,14 +320,14 @@ def main():
 							 SCREEN_WIDTH, SCREEN_HEIGHT,
 							 SDL_WINDOW_SHOWN)
 	if not window:
-		print("Nie można utworzyć okna:", SDL_GetError())
+		print("2Nie można utworzyć okna:", SDL_GetError())
 		SDL_Quit()
 		return -1
 
 	# Tworzenie renderera
 	renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED)
 	if not renderer:
-		print("Nie można utworzyć renderera:", SDL_GetError())
+		print("3Nie można utworzyć renderera:", SDL_GetError())
 		SDL_DestroyWindow(window)
 		SDL_Quit()
 		return -1
@@ -341,12 +341,12 @@ def main():
 		for x in range(4):
 			sprite.add([np.array(figure[n][v][y][x]),  xx + (x * BLOCK_SIZE), yy + (y * BLOCK_SIZE), 0, 0])
 
-	xx = int((SCREEN_WIDTH / 2) + (2 * BLOCK_SIZE))
-	yy = int(SCREEN_HEIGHT  - (10 * BLOCK_SIZE))
+	xx = int((SCREEN_WIDTH / 2) + (3 * BLOCK_SIZE))
+	yy = int(SCREEN_HEIGHT  - (13 * BLOCK_SIZE))
 	wall = Sprite()
 	for y in range(4):
 		for x in range(4):
-			wall.add([np.array(figure[0][0][y][x]),  xx + (y * BLOCK_SIZE), yy + (x * BLOCK_SIZE), 0, 0])
+			wall.add([np.array(figure[3][0][y][x]),  xx + (y * BLOCK_SIZE), yy + (x * BLOCK_SIZE), 0, 0])
 	wall.add_to_all()
 
 	is_selected = False
