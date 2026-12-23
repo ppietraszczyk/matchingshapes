@@ -1,0 +1,17 @@
+#!/usr/bin/env xdg-open
+
+[Desktop Entry]
+Encoding=UTF-8
+Type=Application
+Categories=Game;
+
+Name=Matching Shapes
+Comment=*****
+
+Exec=/opt/pietraszczyk/matchingshapes/matchingshapes.py
+#Exec=gnome-terminal -e "bash -c 'python3 /usr/bin/photocrop.py;$SHELL'"
+Terminal=false
+
+Icon=/opt/pietraszczyk/matchingshapes/matchingshapes.png
+
+Name[pl_PL]=Dopasowywanie Kształtów

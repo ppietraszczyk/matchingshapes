@@ -1,0 +1,26 @@
+# Maintainer: Przemyslaw R. Pietraszczyk <prymula76@outlook.com>
+
+pkgname=matchingshapes
+pkgver=0.261223
+pkgrel=0
+pkgdesc="Match the Tetris shapes"
+arch=('any')
+url="https://prymula.ct8.pl"
+license=('MIT')
+groups=()
+provides=('matchingshapes')
+depends=('python' 'python-pysdl2')
+makedepends=('python' 'python-pysdl2')
+source=(${pkgname}-${pkgver}-${pkgrel}.tar.gz)
+noextract=()
+sha256sums=('b05db3513ccc8be08bf0c41bed470704331e4c7f314506b83e0e490eeef9adce') #generate with 'makepkg -g' || sha256sum
+
+#build() {
+	#cd "$srcdir/${pkgname}-${pkgver}-${pkgrel}"
+	#python -m build --wheel --no-isolation
+#}
+
+package() {
+	cd "$srcdir/${pkgname}-${pkgver}-${pkgrel}"
+	make -f Makefile DESTDIR="${pkgdir}" install
+}

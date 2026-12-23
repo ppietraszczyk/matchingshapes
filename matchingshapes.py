@@ -5,11 +5,13 @@
 # 30-10-2026
 
 import os
-os.environ["PYSDL2_DLL_PATH"] = r"lib"
+if os.name == 'nt':
+	os.environ["PYSDL2_DLL_PATH"] = r"lib"
 import sys
 from sdl2 import *
 from sdl2.sdlimage import *
 from sdl2.sdlttf import *
+import sdl2.ext
 import ctypes
 import random
 import math
@@ -331,6 +333,22 @@ def main():
 		SDL_DestroyWindow(window)
 		SDL_Quit()
 		return -1
+
+	#sdl2.ext.init()
+	try:
+		icon = sdl2.ext.load_image("/opt/pietraszczyk/matchingshapes/matchingshapes.png")
+		sdl2.SDL_SetWindowIcon(window, icon)
+		sdl2.SDL_FreeSurface(icon)
+	except FileNotFoundError:
+		try:
+			icon = sdl2.ext.load_image("./matchingshapes.png")
+			sdl2.SDL_SetWindowIcon(window, icon)
+			sdl2.SDL_FreeSurface(icon)
+		except FileNotFoundError:
+			print("Błąd: Nie znaleziono pliku ikony.")
+	except Exception as e:
+		# sdl2.ext.load_image rzuca SDLError lub inny wyjątek w przypadku uszkodzonego pliku
+		print(f"Nie udało się wczytać ikony: {e}")
 
 	sprite = Sprite()
 	v=random.randint(0,FIG)
